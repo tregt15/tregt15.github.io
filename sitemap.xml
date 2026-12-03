@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://h4rtgames.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://h4rtgames.com/images/goldfever/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://h4rtgames.com/images/arounduspromo.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://h4rtgames.com/goldfever</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://h4rtgames.com/images/goldfever/capsule.jpg</image:loc></image:image>
+    <image:image><image:loc>https://h4rtgames.com/images/goldfever/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://h4rtgames.com/images/goldfever/pan.jpg</image:loc></image:image>
+    <image:image><image:loc>https://h4rtgames.com/images/goldfever/night_fight.jpg</image:loc></image:image>
+    <image:image><image:loc>https://h4rtgames.com/images/goldfever/mine.jpg</image:loc></image:image>
+    <image:image><image:loc>https://h4rtgames.com/images/goldfever/dawn_burn.jpg</image:loc></image:image>
+    <image:image><image:loc>https://h4rtgames.com/images/goldfever/revive.jpg</image:loc></image:image>
+    <image:image><image:loc>https://h4rtgames.com/images/goldfever/gilding.jpg</image:loc></image:image>
+    <image:image><image:loc>https://h4rtgames.com/images/goldfever/zombie_lineup.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://h4rtgames.com/aroundus</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://h4rtgames.com/images/aroundus1.png</image:loc></image:image>
+    <image:image><image:loc>https://h4rtgames.com/images/HiderorHunter.png</image:loc></image:image>
+    <image:image><image:loc>https://h4rtgames.com/images/hide.png</image:loc></image:image>
+  </url>
+</urlset>
