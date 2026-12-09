@@ -1,7 +1,7 @@
 /* The Gold Fever wiki's own rules. Loaded after the site's style.css and written for the wiki, not copied from
    it: this file only reads that stylesheet's variables (--panel, --panel-2, --line, --text, --muted, --accent,
-   --max, --gutter). Colours here are variables or names, never a bare number after a hash (the build refuses
-   any file with one: tools/publish_wiki.py reads "hash and digits" as a decision number). */
+   --max, --gutter). Colours here are variables or names, never a bare number after a hash (the build that
+   writes this file refuses any file with one: it reads "hash and digits" as a decision number). */
 
 .wiki-main { padding: clamp(28px, 5vw, 56px) 0 clamp(48px, 8vw, 96px); }
 

@@ -40,7 +40,11 @@ document.addEventListener("DOMContentLoaded", function () {
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(data)
     }).then(function (response) {
-      return response.json().then(function (body) { return { ok: response.ok, body: body }; });
+      return response.text().then(function (text) {
+        var body = null;
+        try { body = JSON.parse(text); } catch (e) { body = null; }
+        return { ok: response.ok, body: body };
+      });
     }).then(function (result) {
       if (result.ok && result.body && result.body.success) { showThanks(); return; }
       throw new Error("not sent");
