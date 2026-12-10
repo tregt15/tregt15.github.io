@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Modding SDK | Gold Fever Wiki | H4RT Games</title>
-  <meta name="description" content="Mods are coming to Gold Fever. The modding kit will arrive together with Steam Workshop support. It is not ready yet, so there is nothing to download today.">
+  <meta name="description" content="A Gold Fever mod is a pack: a folder of text files that describe new or changed things, plus the pictures and sounds they use. This page says what goes in a...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Modding SDK | Gold Fever Wiki | H4RT Games">
-  <meta property="og:description" content="Mods are coming to Gold Fever. The modding kit will arrive together with Steam Workshop support. It is not ready yet, so there is nothing to download today.">
+  <meta property="og:description" content="A Gold Fever mod is a pack: a folder of text files that describe new or changed things, plus the pictures and sounds they use. This page says what goes in a...">
   <meta property="og:image" content="https://h4rtgames.com/images/goldfever/capsule.jpg">
   <meta property="og:image:alt" content="Gold Fever key art">
   <meta property="og:site_name" content="H4RT Games">
@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://h4rtgames.com/goldfever/wiki/sdk.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Modding SDK | Gold Fever Wiki | H4RT Games">
-  <meta name="twitter:description" content="Mods are coming to Gold Fever. The modding kit will arrive together with Steam Workshop support. It is not ready yet, so there is nothing to download today.">
+  <meta name="twitter:description" content="A Gold Fever mod is a pack: a folder of text files that describe new or changed things, plus the pictures and sounds they use. This page says what goes in a...">
   <meta name="twitter:image" content="https://h4rtgames.com/images/goldfever/capsule.jpg">
   <meta name="twitter:site" content="@GamesH4rt">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -64,14 +64,87 @@
         <nav class="wiki-crumbs" aria-label="Breadcrumb"><a href="../../goldfever.html">Gold Fever</a><span>/</span><a href="index.html">Wiki</a><span>/</span><span>Modding</span></nav>
         <a class="wiki-jump" href="#wiki-pages">All wiki pages</a>
 <h1 id="modding-sdk">Modding SDK</h1>
-<p>Mods are coming to Gold Fever. The modding kit will arrive together with Steam Workshop support. It is not ready yet, so there is nothing to download today.</p>
+<p>A Gold Fever mod is a pack: a folder of text files that describe new or changed things, plus the pictures and sounds they use. This page says what goes in a pack, how to check one in the game, and how to put it on the Steam Workshop.</p>
 <h2 id="what-a-mod-can-do">What a mod can do</h2>
-<p>A mod is a pack of content, like a box of new things for the game. A pack can add or change zombies, weapons, cosmetics (new looks for your gear and your character), foliage (plants and trees), color palettes, and the numbers that tune how the game plays.</p>
-<p>A pack can't bring its own scripts. A new zombie picks how it acts from a list of behaviors the game already has, which keeps mods away from the game's network, saves and Steam.</p>
+<p>A pack can add new things or replace the game's own. It can touch these kinds of things: zombies, weapons, pans, pickaxes, shovels, placeables, tonics, traps, power-ups, cosmetics, cases, difficulty presets, characters, camp buildings, run modifiers, map features, foliage, looks (sky, fog, sun and light), biomes, generator stages, and tuning files (the game's numbers).</p>
+<p>A pack can't bring scripts. A new zombie picks how it acts from the behaviors the game already has. This keeps a pack away from the game's network, its saves and Steam.</p>
+<p>A few settings belong to the game, and no pack can change them. They are the network, bot and leaderboard settings, the replay settings, the chat, ping and voice settings, the Workshop and demo settings, and the switch for character voice lines. A pack that touches one is refused whole. A run modifier can't aim at them either.</p>
+<p>Where a setting has a limit, a value past it refuses the pack. The refusal names the file and both numbers. The game never trims a value quietly.</p>
+<h2 id="the-pack-folder">The pack folder</h2>
+<p>A pack is a folder, and the folder is named by the pack's id. It holds three things:</p>
+<ul>
+<li>The manifest. It is a JSON file named mod (mod, a dot, then json).</li>
+<li>preview.png. It is a PNG picture. The game checks that the file really is a PNG.</li>
+<li>A folder named content. It uses the game's own folder names, listed below.</li>
+</ul>
+<p>A .pck file is not accepted as a pack. Unpack it into a folder.</p>
+<p>A pack's files name each other by their full game path. That path is the game's user folder, then mods, then your pack's id, then the file's place in your pack. The folder is named by the id, so the path is the same on your PC and on every PC the pack is copied to. The sample pack shows the exact spelling.</p>
+<h3 id="the-manifest">The manifest</h3>
+<p>The manifest is strict JSON. It holds exactly these six keys, each once. Every value is a string, except dependencies, which is a list of strings. Nothing comes after the closing brace.</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>What it holds</th></tr></thead><tbody><tr><td>id</td><td>The pack's id. Lowercase letters, digits and underscores, at most 64 characters. Not base, net or dev. Not a name Windows keeps (con, prn, aux, nul, com1 to com9, lpt1 to lpt9). The pack's folder has the same name.</td></tr><tr><td>name</td><td>The name the Mods screen shows. Not empty. It is also the Workshop title, at most 128 bytes.</td></tr><tr><td>version</td><td>The pack's own version. Dotted digits, like 1.0.2.</td></tr><tr><td>game_version</td><td>The game version the pack was written for. Dotted digits. An older game refuses the pack.</td></tr><tr><td>dependencies</td><td>The ids of the packs this one needs. An empty list when there are none. Not itself, and none twice.</td></tr><tr><td>description</td><td>A line or two the Mods screen shows. May be empty. It is also the Workshop description, at most 8,000 bytes.</td></tr></tbody></table></div>
+<h3 id="ids-and-overrides">Ids and overrides</h3>
+<p>Every id a pack adds is the pack's id, a colon and a name, like <code>mypack:ghoul</code>. The name is the file's name without its ending. So <code>mypack:ghoul</code> is the file ghoul in the zombies folder.</p>
+<p>To change something the game ships, write a file with the game's id, <code>base:name</code>, in the same folder. It replaces the game's whole file, so write every field.</p>
+<p>When two packs replace the same thing, the one lower in the player's load order wins.</p>
+<p>A file names its kind in its header and lists every field of that kind. Copy a sample file of the same kind and change it. A field you leave out loads at its default, and the game logs a warning. A field the kind does not have refuses the pack.</p>
+<h3 id="the-content-folder">The content folder</h3>
+<p>These are the folders a pack may have inside content.</p>
+<div class="table-wrap"><table><thead><tr><th>Folder</th><th>What a file there adds or replaces</th></tr></thead><tbody><tr><td>biomes</td><td>A biome: its colors, dressing and list of generator stages.</td></tr><tr><td>camp_buildings</td><td>How a camp building looks.</td></tr><tr><td>cases</td><td>A case.</td></tr><tr><td>characters</td><td>A player character.</td></tr><tr><td>cosmetics</td><td>A skin, outfit or dust color.</td></tr><tr><td>difficulty</td><td>A difficulty preset.</td></tr><tr><td>features</td><td>A map feature: bridge, cabin, cart rail, graveyard or waterfall.</td></tr><tr><td>foliage</td><td>A set of plants or rocks scattered on the map.</td></tr><tr><td>looks</td><td>A biome's sky, fog, sun and light.</td></tr><tr><td>pans, pickaxes, shovels</td><td>A tool tier.</td></tr><tr><td>placeables</td><td>A placeable, such as a post with a light.</td></tr><tr><td>powerups</td><td>A power-up drop.</td></tr><tr><td>run_modifiers</td><td>A named set of changes to settings for one run.</td></tr><tr><td>stages</td><td>One step of the map maker: terrain, river, mine, camp, features, foliage, palette or spawn points.</td></tr><tr><td>tonics</td><td>A tonic.</td></tr><tr><td>traps</td><td>A trap.</td></tr><tr><td>tuning</td><td>A whole tuning file, which holds the game's numbers.</td></tr><tr><td>weapons</td><td>A weapon.</td></tr><tr><td>zombies</td><td>A zombie.</td></tr></tbody></table></div>
+<h2 id="dependencies">Dependencies</h2>
+<p>A pack can use or replace another pack's things only if it lists that pack in dependencies. Using means writing another pack's id anywhere in your files, or pointing at a file in that pack's folder. The game's own things (base) need no listing.</p>
+<p>A dependency loads before your pack. If one is off, missing or refused, your pack is refused too. Two packs that need each other are refused.</p>
+<h2 id="what-a-pack-may-hold">What a pack may hold</h2>
+<ul>
+<li>Text resources and text scenes (the tres and tscn endings). The game reads them as text before it loads anything. Save them as text. Godot's binary formats (res and scn) are refused.</li>
+<li>Media files: PNG, JPG, JPEG and WebP images, WAV, Ogg and MP3 sounds, glb and gltf models, ttf and otf fonts, and txt and md notes. A pack may carry these files, but the game does not show raw images or models from a pack yet. For now, build meshes, materials and textures as Godot text resources and scenes, as the sample pack does. Raw files are kept so a later update can use them.</li>
+</ul>
+<p>Everything else is refused. That means scripts, compiled code and libraries, and every other file type.</p>
+<p>Art and sound must be your own, or free for anyone to share. Say where each file came from in a txt or md file beside the manifest, as the sample pack does. The game's own art, sounds and fonts can't go in a pack, and a pack can't point into them. Where a field names a mesh, a texture or a sound, name a file in your own pack. Or leave it empty, and the game draws or plays its placeholder.</p>
+<h2 id="making-a-pack-and-checking-it">Making a pack and checking it</h2>
+<p>Put your pack's folder in the user mods folder. On Windows that is the mods folder inside the game's user data folder: %APPDATA%\Godot\app_userdata\Gold Fever\mods. Make the folder if it is not there. The Mods screen shows the exact path on its VALIDATE tab, and on PACKS when the folder is empty.</p>
+<p>Then check the pack in the game.</p>
+<ol>
+<li>Pick MODS on the Main Menu. The Mods screen opens only there, never in a camp or a run.</li>
+<li>Open VALIDATE and press your pack's folder. The game judges it the way it loads packs, and reads your files from disk each time. It says LOADS WHOLE, or it lists every reason it would refuse the pack.</li>
+<li>When it loads whole, open PACKS. Your pack is there with a number. Switch it ON.</li>
+</ol>
+<p>Only the game can run some checks, such as a minimum set above a maximum. That is why you check in the game. If the map behind the menu is still building, the screen asks you to wait a moment.</p>
+<p>Each refusal line has a title, a reason, the file and line ("In (file), line (number)"), and the loader's own words. These are the titles:</p>
+<div class="table-wrap"><table><thead><tr><th>Title</th><th>What it means</th></tr></thead><tbody><tr><td>PACK FOLDER</td><td>The folder is not a pack. The manifest or preview.png is missing, preview.png is not a PNG, there is no content folder, or the folder is not named by the pack's id.</td></tr><tr><td>The title that names the manifest file</td><td>The manifest breaks the rules above: a key missing, extra or repeated, or a value of the wrong kind.</td></tr><tr><td>NEWER GAME</td><td>The game_version is newer than the game.</td></tr><tr><td>TWO PACKS, ONE ID</td><td>Two folders claim one id. Neither loads.</td></tr><tr><td>NEEDS ANOTHER PACK</td><td>A pack you list is off, missing, loads after yours, or was refused.</td></tr><tr><td>NOT ITS OWN ID</td><td>A new id does not start with your pack's id. Or the pack uses another pack's id or file and does not list that pack.</td></tr><tr><td>LOCKED SETTING</td><td>The pack sets a setting that belongs to the game.</td></tr><tr><td>SCRIPT</td><td>The pack carries a script.</td></tr><tr><td>COMPILED CODE</td><td>The pack carries compiled code or a library.</td></tr><tr><td>BINARY FILE</td><td>A resource saved in a binary format. Save it as text.</td></tr><tr><td>FILE TYPE</td><td>A file type that is not on the list above.</td></tr><tr><td>GAME'S OWN ART</td><td>A path into the game's own art, sounds or fonts.</td></tr><tr><td>FILE OUT OF REACH</td><td>A path to a file the pack may not read. A pack reads its own files, the files of packs it lists, and the game's own files.</td></tr><tr><td>BAD NUMBER</td><td>A number that is not a real number: nan or infinity.</td></tr><tr><td>WRITTEN TWICE</td><td>A setting written twice in one place.</td></tr><tr><td>UNKNOWN SETTING</td><td>A setting its kind does not have. Check the spelling.</td></tr><tr><td>UNREADABLE FILE</td><td>The game could not read all of a file. Save it as plain UTF-8 text.</td></tr><tr><td>A FILE WAS REFUSED</td><td>A file did not load. The lines under it say why.</td></tr><tr><td>REFUSED WHOLE</td><td>Something in the pack was refused, so none of it loads. The lines under it list each thing.</td></tr></tbody></table></div>
+<h2 id="uploading-to-the-workshop">Uploading to the Workshop</h2>
+<p>Upload from the Mods screen. Steam must be running, and your Steam account must have accepted the Workshop agreement. Steam keeps a new item hidden until it has. The game tells you when that applies.</p>
+<ol>
+<li>Keep the pack in the user mods folder, in a folder named by its id. The game uploads only from there.</li>
+<li>Open the WORKSHOP tab. Each pack has a row that says UPLOAD (name). If you uploaded the pack from this PC before, it says UPDATE (name) and updates the same item. The game remembers the item on this PC only.</li>
+<li>Press the row. The game judges the pack the way VALIDATE does. A pack the game would refuse is never sent, and the reasons are listed under the row.</li>
+<li>The game sends the pack and shows its progress.</li>
+</ol>
+<p>What the game sends:</p>
+<ul>
+<li>The title, from the manifest's name: 1 to 128 bytes.</li>
+<li>The description, from the manifest's description: at most 8,000 bytes.</li>
+<li>The preview picture, preview.png. It must be smaller than 1 MB. A file of 1,048,576 bytes or more is refused.</li>
+<li>The pack's folder: at most 20,000 files and folders, at most 32 levels deep, and no links (symlinks or junctions).</li>
+<li>The tags, which the game picks.</li>
+</ul>
+<p>You can't upload during a run or while a map is building. The screen says "Try again once the map has loaded." Only one upload runs at a time.</p>
+<h3 id="the-seven-tags">The seven tags</h3>
+<p>The Workshop tags are Zombie, Weapon, Cosmetic, Foliage, Palette, Tuning and Pack. You do not choose them in the Mods screen. The game adds a tag for each folder in content that holds at least one file.</p>
+<div class="table-wrap"><table><thead><tr><th>Folder</th><th>Tag</th></tr></thead><tbody><tr><td>zombies</td><td>Zombie</td></tr><tr><td>weapons</td><td>Weapon</td></tr><tr><td>cosmetics, cases</td><td>Cosmetic</td></tr><tr><td>foliage</td><td>Foliage</td></tr><tr><td>looks</td><td>Palette</td></tr><tr><td>tuning</td><td>Tuning</td></tr><tr><td>any other folder</td><td>Pack</td></tr></tbody></table></div>
+<h2 id="playing-with-others">Playing with others</h2>
+<p>In a camp, everyone plays with the host's packs. A player who joins gets them from the Workshop by themselves, so a pack that is not on the Workshop can't reach a friend. The exception is a friend who already has the very same files. The game checks every player's copy against the host's, and one changed byte makes it a different pack. Upload your pack before you ask friends to join. A camp can hold at most 64 packs.</p>
+<p>A player's own packs are switched off for that run and come back afterwards.</p>
+<p>A run with a pack in it is unranked: no leaderboard score, and nothing paid into the Vault. A pack stays ranked only if every content file in it sits in the cosmetics or cases folder, is that folder's kind, and replaces nothing the game ships.</p>
 <h2 id="field-reference">Field reference</h2>
-<p>Coming soon. This part will list every setting a mod can change, and what each one does.</p>
+<p>A page that lists every setting of every kind of thing, with its type, default and limits, is not on this site yet. For now, use the sample pack. Each of its files lists every field of its kind with a working value.</p>
+<p>A field's name ends in its unit.</p>
+<div class="table-wrap"><table><thead><tr><th>Ending</th><th>Unit</th></tr></thead><tbody><tr><td>_m</td><td>metres</td></tr><tr><td>_seconds or _s</td><td>seconds</td></tr><tr><td>_ms</td><td>milliseconds</td></tr><tr><td>_mps</td><td>metres per second</td></tr><tr><td>_mps2</td><td>metres per second squared</td></tr><tr><td>_deg</td><td>degrees</td></tr><tr><td>_hz</td><td>per second</td></tr><tr><td>_grams</td><td>grams</td></tr><tr><td>_db</td><td>decibels</td></tr><tr><td>_px</td><td>pixels</td></tr></tbody></table></div>
+<p>A field with none of these endings is a count, a fraction, a multiplier, a color or an id. Every number must be a real number.</p>
 <h2 id="sample-pack">Sample pack</h2>
-<p>Coming soon. This part will be a small example pack with one of each kind of thing, so you can copy it and turn it into your own.</p>
+<p>The sample pack will be on the Workshop for download. Its licence is to be announced.</p>
+<p>It has one file of each kind of thing a pack can add or change, 32 in all. Its id is sample, and its name is Gold Fever Sample Pack. To make a pack from it, copy it, give the folder and the manifest a new id, and change every id and path inside it that holds the old name.</p>
+<h2 id="names-and-text">Names and text</h2>
+<p>Display names and descriptions are translation keys, not text. A pack can't add text yet. A key the game does not know shows as the key itself, so a name you make up may show that way for now. You can point a name or a description at a key the game already has.</p>
         <nav class="wiki-pager" aria-label="Previous and next page"><a class="wiki-pager-prev" rel="prev" href="loading-screen.html"><small>Before</small>&larr; The Loading Screen</a></nav>
       </article>
       <aside class="wiki-side" id="wiki-pages">
@@ -141,6 +214,7 @@
 <h2>Cosmetics, saves and settings</h2><ul>
 <li><a href="vault-and-cosmetics.html">The Vault and Cosmetics</a></li>
 <li><a href="saves.html">Your Save</a></li>
+<li><a href="modding.html">Modding</a></li>
 <li><a href="settings-and-accessibility.html">Settings and Accessibility</a></li>
 </ul>
 <h2>Menus and help</h2><ul>
