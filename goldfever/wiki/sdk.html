@@ -77,6 +77,7 @@
 <li>preview.png. It is a PNG picture. The game checks that the file really is a PNG.</li>
 <li>A folder named content. It uses the game's own folder names, listed below.</li>
 </ul>
+<p>It may also hold a file of words for its names, described under Names and text below.</p>
 <p>A .pck file is not accepted as a pack. Unpack it into a folder.</p>
 <p>A pack's files name each other by their full game path. That path is the game's user folder, then mods, then your pack's id, then the file's place in your pack. The folder is named by the id, so the path is the same on your PC and on every PC the pack is copied to. The sample pack shows the exact spelling.</p>
 <h3 id="the-manifest">The manifest</h3>
@@ -97,6 +98,7 @@
 <ul>
 <li>Text resources and text scenes (the tres and tscn endings). The game reads them as text before it loads anything. Save them as text. Godot's binary formats (res and scn) are refused.</li>
 <li>Media files: PNG, JPG, JPEG and WebP images, WAV, Ogg and MP3 sounds, glb and gltf models, ttf and otf fonts, and txt and md notes. A pack may carry these files, but the game does not show raw images or models from a pack yet. For now, build meshes, materials and textures as Godot text resources and scenes, as the sample pack does. Raw files are kept so a later update can use them.</li>
+<li>One table of words, the strings file beside the manifest. It is described under Names and text below. A table file anywhere else is refused.</li>
 </ul>
 <p>Everything else is refused. That means scripts, compiled code and libraries, and every other file type.</p>
 <p>Art and sound must be your own, or free for anyone to share. Say where each file came from in a txt or md file beside the manifest, as the sample pack does. The game's own art, sounds and fonts can't go in a pack, and a pack can't point into them. Where a field names a mesh, a texture or a sound, name a file in your own pack. Or leave it empty, and the game draws or plays its placeholder.</p>
@@ -141,10 +143,22 @@
 <div class="table-wrap"><table><thead><tr><th>Ending</th><th>Unit</th></tr></thead><tbody><tr><td>_m</td><td>metres</td></tr><tr><td>_seconds or _s</td><td>seconds</td></tr><tr><td>_ms</td><td>milliseconds</td></tr><tr><td>_mps</td><td>metres per second</td></tr><tr><td>_mps2</td><td>metres per second squared</td></tr><tr><td>_deg</td><td>degrees</td></tr><tr><td>_hz</td><td>per second</td></tr><tr><td>_grams</td><td>grams</td></tr><tr><td>_db</td><td>decibels</td></tr><tr><td>_px</td><td>pixels</td></tr></tbody></table></div>
 <p>A field with none of these endings is a count, a fraction, a multiplier, a color or an id. Every number must be a real number.</p>
 <h2 id="sample-pack">Sample pack</h2>
-<p>The sample pack will be on the Workshop for download. Its licence is to be announced.</p>
-<p>It has one file of each kind of thing a pack can add or change, 32 in all. Its id is sample, and its name is Gold Fever Sample Pack. To make a pack from it, copy it, give the folder and the manifest a new id, and change every id and path inside it that holds the old name.</p>
+<p>The sample pack will be on the Workshop for download. It is CC0, which means public domain. You can copy any of it, change it and share it, in your own packs or anywhere else. You don't need to ask, and you don't need to give credit.</p>
+<p>It has one file of each kind of thing a pack can add or change, 32 in all. Its id is sample, and its name is Gold Fever Sample Pack. To make a pack from it, copy it, give the folder and the manifest a new id, and change every id and path inside it that holds the old name. Change the start of every key in the strings file too, and in the files that use those keys, so each key starts with your new id in capitals.</p>
 <h2 id="names-and-text">Names and text</h2>
-<p>Display names and descriptions are translation keys, not text. A pack can't add text yet. A key the game does not know shows as the key itself, so a name you make up may show that way for now. You can point a name or a description at a key the game already has.</p>
+<p>Display names and descriptions are translation keys, not text. A key is a short name in capital letters that the game looks up to find the words to show.</p>
+<p>A pack brings its own words in a file named strings (strings, a dot, then csv), beside the manifest. It is a table in the same layout as the game's own:</p>
+<ul>
+<li>The first line is the header. Its first cell is keys. Then comes one column for each language, named by its language code, such as en for English or fr for French.</li>
+<li>Every other line is one key, then its words in each language, split by commas.</li>
+<li>English is required. A line needs English words. If a cell is empty, or a language has no column, the game looks for a close language you did write, such as French for a player in Canadian French. If there is none, it shows the English.</li>
+<li>If the words hold a comma or a quote mark, put the whole cell in quote marks, and write each quote mark inside it twice.</li>
+<li>The file can be at most 256 KiB. That is far more than a pack's names and descriptions need.</li>
+<li>The game shows your words just as you wrote them. Don't put formatting tags or blanks to fill in, such as %s, in them.</li>
+</ul>
+<p>Every key starts with your pack's id in capital letters, then an underscore. Then come capital letters, digits and underscores. For the sample pack, whose id is sample, every key starts with SAMPLE and an underscore. A key can be used only once in the file.</p>
+<p>A pack can't change the game's own words, or another pack's. A key the game already has refuses the pack. A key belongs to the loaded pack with the longest id it starts with. So if your id is gold and a pack with the id gold_rush is loaded too, a key that starts with gold_rush in capitals is that pack's, and writing one refuses your pack, whichever pack loads first. Any problem in the file refuses the whole pack. The reason names the file and the line.</p>
+<p>The words come in when the pack loads, and go away when it is turned off. You can still point a name or a description at a key the game already has.</p>
         <nav class="wiki-pager" aria-label="Previous and next page"><a class="wiki-pager-prev" rel="prev" href="loading-screen.html"><small>Before</small>&larr; The Loading Screen</a></nav>
       </article>
       <aside class="wiki-side" id="wiki-pages">
