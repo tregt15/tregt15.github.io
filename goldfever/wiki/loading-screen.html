@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Loading Screen | Gold Fever Wiki | H4RT Games</title>
-  <meta name="description" content="When a map is being built, you see a sign, a wanted poster with a survey map on it, a line that says what is being drawn, and the map&#x27;s seed with a COPY SEED...">
+  <meta name="description" content="The loading screen is a sign, a wanted poster and a survey map that show while a map is being built. It opens by itself at the start of every run and when a...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The Loading Screen | Gold Fever Wiki | H4RT Games">
-  <meta property="og:description" content="When a map is being built, you see a sign, a wanted poster with a survey map on it, a line that says what is being drawn, and the map&#x27;s seed with a COPY SEED...">
+  <meta property="og:description" content="The loading screen is a sign, a wanted poster and a survey map that show while a map is being built. It opens by itself at the start of every run and when a...">
   <meta property="og:image" content="https://h4rtgames.com/images/goldfever/capsule.jpg">
   <meta property="og:image:alt" content="Gold Fever key art">
   <meta property="og:site_name" content="H4RT Games">
@@ -15,12 +15,12 @@
   <meta property="og:url" content="https://h4rtgames.com/goldfever/wiki/loading-screen.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Loading Screen | Gold Fever Wiki | H4RT Games">
-  <meta name="twitter:description" content="When a map is being built, you see a sign, a wanted poster with a survey map on it, a line that says what is being drawn, and the map&#x27;s seed with a COPY SEED...">
+  <meta name="twitter:description" content="The loading screen is a sign, a wanted poster and a survey map that show while a map is being built. It opens by itself at the start of every run and when a...">
   <meta name="twitter:image" content="https://h4rtgames.com/images/goldfever/capsule.jpg">
   <meta name="twitter:site" content="@GamesH4rt">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://h4rtgames.com/goldfever/wiki/loading-screen.html">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "H4RT Games", "item": "https://h4rtgames.com/"}, {"@type": "ListItem", "position": 2, "name": "Gold Fever", "item": "https://h4rtgames.com/goldfever"}, {"@type": "ListItem", "position": 3, "name": "Wiki", "item": "https://h4rtgames.com/goldfever/wiki/"}, {"@type": "ListItem", "position": 4, "name": "The Loading Screen", "item": "https://h4rtgames.com/goldfever/wiki/loading-screen.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "H4RT Games", "item": "https://h4rtgames.com/"}, {"@type": "ListItem", "position": 2, "name": "Gold Fever", "item": "https://h4rtgames.com/goldfever"}, {"@type": "ListItem", "position": 3, "name": "Wiki", "item": "https://h4rtgames.com/goldfever/wiki/"}, {"@type": "ListItem", "position": 4, "name": "Menus and help", "item": "https://h4rtgames.com/goldfever/wiki/#group-menus-and-help"}, {"@type": "ListItem", "position": 5, "name": "The Loading Screen", "item": "https://h4rtgames.com/goldfever/wiki/loading-screen.html"}]}</script>
   <link rel="icon" href="../../favicon.ico" sizes="48x48">
   <link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -61,26 +61,58 @@
   <main class="wiki-main">
     <div class="wrap wiki-layout">
       <article class="wiki-article">
-        <nav class="wiki-crumbs" aria-label="Breadcrumb"><a href="../../goldfever.html">Gold Fever</a><span>/</span><a href="index.html">Wiki</a><span>/</span><span>Menus and help</span></nav>
+        <nav class="wiki-crumbs" aria-label="Breadcrumb"><a href="../../goldfever.html">Gold Fever</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span class="wiki-crumb-section">Menus and help</span><span aria-hidden="true">/</span><span class="wiki-crumb-here" aria-current="page">The Loading Screen</span></nav>
         <a class="wiki-jump" href="#wiki-pages">All wiki pages</a>
 <h1 id="the-loading-screen">The Loading Screen</h1>
-<p>When a map is being built, you see a sign, a wanted poster with a survey map on it, a line that says what is being drawn, and the map's seed with a COPY SEED button.</p>
-<p>The map draws itself in four steps, and the line names each one:</p>
+<p>The <strong>loading screen</strong> is a sign, a wanted poster and a survey map that show while a map is being built. It opens by itself at the start of every run and when a player joins a run late.</p>
+<h2 id="what-it-shows">What it shows</h2>
+<p>The screen is one stack, from top to bottom:</p>
+<ul>
+<li>The sign: 1849 · RIDING OUT TO THE CLAIM above THE CLAIM.</li>
+<li>The poster, headed WANTED: GOLD, with the map and its key. The poster's header gives how many metres across the claim is, and N for north.</li>
+<li>A caption that names the step being drawn.</li>
+<li>The seed card, with the run's seed and the COPY SEED button.</li>
+<li>A footer that shows the key or button that copies the seed.</li>
+</ul>
+<p>The screen takes no cursor and blocks no input. The pause menu opens over it.</p>
+<h2 id="the-four-steps">The four steps</h2>
+<p>The map draws itself in four steps. The caption names the step in progress. Each step waits 0.08 seconds after the one before it.</p>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>What it draws</th><th>Time to draw</th></tr></thead><tbody><tr><td>SURVEYING THE CLAIM</td><td>The edge of the claim, as a dashed line</td><td>0.2 seconds</td></tr><tr><td>TRACING THE RIVER</td><td>The river from start to end, its bridges, the trees and the big rocks</td><td>0.5 seconds</td></tr><tr><td>MARKING THE MINE</td><td>The mine mouth, the pile of dug rock, the headframe over the mine, and a dotted track to the nearest bridge</td><td>0.25 seconds</td></tr><tr><td>PITCHING CAMP</td><td>The tents and fire, the old cabins, the General Store, the Tonic Wagons, the Gilding Station, and a dotted road to the nearest bridge</td><td>0.15 seconds</td></tr></tbody></table></div>
+<p>The drawing runs on the time the load takes anyway. It never makes the load longer.</p>
+<p>The map shows only what the map has. A map with no bridge shows no bridge. The edge of the claim follows the real cliff line round the map, so it is a little bumpy.</p>
+<p>One tree picture stands for a patch of forest, so the map shows where the woods are and does not draw every tree. The map draws at most 40 tree pictures and at most 8 rock pictures. A rock is drawn only if it is at least 1.0 metres round. Trees and rocks appear as the map plants them, so on a fast load they show for a moment.</p>
+<h2 id="the-key">The key</h2>
+<p>The key is headed ON THE MAP. A row for a kind of picture appears in the same frame that the picture first appears on the map. Each row has the picture and a word, so a picture is never told apart by colour alone.</p>
+<div class="table-wrap"><table><thead><tr><th>Word</th><th>Shown when</th></tr></thead><tbody><tr><td>TREES</td><td>The map has trees</td></tr><tr><td>RIVER</td><td>The river step starts</td></tr><tr><td>BRIDGE</td><td>The map has a bridge</td></tr><tr><td>MINE</td><td>The mine step starts</td></tr><tr><td>HEADFRAME</td><td>The mine step starts</td></tr><tr><td>CAMP</td><td>The camp step starts</td></tr><tr><td>CABINS</td><td>The map has cabins</td></tr><tr><td>STORE</td><td>The camp has the General Store</td></tr><tr><td>WAGON</td><td>The map has Tonic Wagons</td></tr><tr><td>GILDING</td><td>The camp has the Gilding Station</td></tr></tbody></table></div>
+<p>The claim edge and the rocks are drawn but have no row in the key.</p>
+<h2 id="when-the-map-is-ready">When the map is ready</h2>
+<p>The screen fades out over 0.2 seconds, and the run has already started underneath. With REDUCED MOTION on, the screen goes at once. See <a href="settings-and-accessibility.html">Settings and Accessibility</a>.</p>
+<p>If the map is ready before the drawing finishes, the screen draws the whole map in that frame and then fades. A fast machine still shows the shape of the map once. Nothing waits for the screen.</p>
+<p>A reconnect or a host change that rebuilds the same map in one frame does not open the screen at all.</p>
+<h2 id="copying-the-seed">Copying the seed</h2>
+<p>The seed card shows the seed the run uses. COPY SEED puts that seed on the clipboard, so a player can share the map. See <a href="seeds.html">Seeds</a>.</p>
 <ol>
-<li><strong>SURVEYING THE CLAIM</strong>: the edge of the claim, as a dashed line, with N for north. The edge is the real cliff line round your map, so it is a little bumpy. The poster's top says how many metres across the claim is.</li>
-<li><strong>TRACING THE RIVER</strong>: the river, from where it starts to where it ends, with its bridges, the trees and the big rocks. One tree picture stands for a patch of forest, so the map shows where the woods are without drawing every tree. Trees are only drawn once the map has planted them, which happens near the end, so on a fast load you may only see them for a moment.</li>
-<li><strong>MARKING THE MINE</strong>: the mine's mouth, its pile of dug rock, the headframe over it, and a dotted track to the nearest bridge.</li>
-<li><strong>PITCHING CAMP</strong>: the tents and fire, the old cabins, the General Store, the Tonic Wagons, the Gilding Station, and a dotted road to the nearest bridge.</li>
+<li>Wait for the card to show the seed.</li>
+<li>Press A on a controller, or Enter on a keyboard.</li>
+<li>The screen says "Seed copied".</li>
 </ol>
-<p>Every little picture on the map also gets a word in the list beside it, called ON THE MAP. A picture shows up in the list the moment it shows up on the map, so you never have to tell things apart by colour. The map only draws what your map really has. A map with no bridge shows no bridge.</p>
-<p>When the map is ready, the screen fades out in a fifth of a second and you are in the run. With REDUCED MOTION on, it goes at once. If the map finishes before the drawing does, the whole map shows at once, then goes, so you still see the shape one time. The screen never makes you wait.</p>
-<p>It shows on every run start and on a late join. The seed on the screen is the one the run uses, so you can copy it to share the map. COPY SEED works with the A button on a controller or Enter on a keyboard, not with the mouse. The bottom of the screen says so.</p>
-<p><strong>Joining a friend.</strong> When you ride into someone else's camp, the line says RIDING IN… and the poster shows a striped bar until the host's map arrives. If the host has not sent the seed yet, the poster says WAITING FOR THE HOST'S MAP and the seed shows a dash. COPY SEED stays in its place but greyed out until the map arrives.</p>
-<h2 id="when-a-run-starts">When a run starts</h2>
-<p>The loading screen comes first. When the host presses START, every player sees it while their own map is built. ONE MORE TRY on the <a href="the-end-screen.html">Payday screen</a> does the same.</p>
-<p>The run's clock waits for every player's map. Until all of them are ready, the day stands still and no zombies rise. It waits <strong>90 seconds</strong> at most. After that the clock starts, even if a map is still being built.</p>
-<p>A player whose map is still being built keeps loading, and their loading screen stays up. They join the run when their map is ready, and the game catches their map up to the run.</p>
-<p>While you are loading, you can't be hurt and zombies leave you alone. That lasts until every player's map is ready, or for up to <strong>120 seconds</strong> after the 90-second wait ends. If you are still loading then, you can be hurt and chased like anyone else. See <a href="playing-with-friends.html">Playing With Friends</a> for an example.</p>
+<p>The mouse does not work on this button. The button is the only control on the screen, and it takes focus when the screen shows.</p>
+<h2 id="joining-a-friend">Joining a friend</h2>
+<p>A player who rides into someone else's camp sees RIDING IN… on the caption and a striped bar on the poster until the host's map arrives. COPY SEED stays in its place but is greyed out.</p>
+<p>If the host has not sent the seed, the poster says WAITING FOR THE HOST'S MAP and the seed shows a dash. The screen goes when the player's own map is built. See <a href="playing-with-friends.html">Playing With Friends</a>.</p>
+<h2 id="start-of-a-run">Start of a run</h2>
+<p>A run starts when the host presses START, and again when a player presses ONE MORE TRY on the <a href="the-end-screen.html">Payday</a> screen. Every player sees the loading screen while their own map is built.</p>
+<p>The run's clock waits for every player's map. Until all maps are ready, the day does not move and no night comes, so no zombies rise. The wait is at most 90 seconds. After that the clock runs, even if a map is still being built.</p>
+<p>A player whose map is still being built keeps the loading screen and joins the run when the map is ready. The game then catches the map up to the run. Players whose maps are built can walk and pan while they wait.</p>
+<p>A player who is still loading is protected. The player cannot be hurt, and zombies do not target the player. The protection ends when every player has a map, or 120 seconds after the 90 second wait ends. After that a player who is still loading can be hurt like anyone else.</p>
+<p>No number on this page changes with difficulty or player count.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="seeds.html">Seeds</a></li>
+<li><a href="playing-with-friends.html">Playing With Friends</a></li>
+<li><a href="the-end-screen.html">Payday</a></li>
+<li><a href="the-map.html">The Map</a></li>
+</ul>
         <nav class="wiki-pager" aria-label="Previous and next page"><a class="wiki-pager-prev" rel="prev" href="prospectors-handbook.html"><small>Before</small>&larr; The Prospector's Handbook</a><a class="wiki-pager-next" rel="next" href="sdk.html"><small>Next</small>Modding SDK &rarr;</a></nav>
       </article>
       <aside class="wiki-side" id="wiki-pages">
@@ -88,6 +120,7 @@
 <nav aria-label="Wiki pages">
 <h2>Wiki</h2><ul><li><a href="index.html">All wiki pages</a></li></ul>
 <h2>Getting started</h2><ul>
+<li><a href="getting-started.html">Getting Started</a></li>
 <li><a href="controls.html">Controls</a></li>
 </ul>
 <h2>The map</h2><ul>
@@ -96,7 +129,7 @@
 <li><a href="seeds.html">Seeds</a></li>
 </ul>
 <h2>Gold</h2><ul>
-<li><a href="gold/panning.html">Panning for Gold</a></li>
+<li><a href="gold/panning.html">Panning</a></li>
 <li><a href="gold/mining.html">Mining</a></li>
 <li><a href="gold/gravel-bars.html">Gravel Bars and the Gold Sifter</a></li>
 <li><a href="gold/pocket-and-bank.html">Pocket Gold and Banked Gold</a></li>
@@ -112,14 +145,14 @@
 <li><a href="the-store.html">The General Store</a></li>
 <li><a href="weapons.html">Weapons</a></li>
 <li><a href="fighting/the-pan.html">The Pan</a></li>
-<li><a href="fighting/the-revolver.html">The Colt Revolver</a></li>
-<li><a href="fighting/the-coach-gun.html">The Coach Gun</a></li>
-<li><a href="fighting/the-lever-rifle.html">The Lever-Action Rifle</a></li>
-<li><a href="fighting/the-bowie-knife.html">The Bowie Knife</a></li>
-<li><a href="fighting/the-gatling.html">The Gatling Gun</a></li>
-<li><a href="fighting/the-blunderbuss.html">The Blunderbuss</a></li>
-<li><a href="fighting/the-sharps.html">The Sharps Rifle</a></li>
-<li><a href="fighting/the-dynamite-launcher.html">The Dynamite Launcher</a></li>
+<li><a href="fighting/the-revolver.html">Colt Revolver</a></li>
+<li><a href="fighting/the-coach-gun.html">Coach Gun</a></li>
+<li><a href="fighting/the-lever-rifle.html">Lever-Action Rifle</a></li>
+<li><a href="fighting/the-bowie-knife.html">Bowie Knife</a></li>
+<li><a href="fighting/the-gatling.html">Gatling Gun</a></li>
+<li><a href="fighting/the-blunderbuss.html">Blunderbuss</a></li>
+<li><a href="fighting/the-sharps.html">Sharps Rifle</a></li>
+<li><a href="fighting/the-dynamite-launcher.html">Dynamite Launcher</a></li>
 <li><a href="fighting/the-twin-revolvers.html">Twin Revolvers</a></li>
 <li><a href="traps.html">Traps</a></li>
 <li><a href="tonics.html">Tonics</a></li>
@@ -128,7 +161,7 @@
 <h2>Characters and replays</h2><ul>
 <li><a href="characters.html">Characters</a></li>
 <li><a href="blast-flings.html">Blast flings and concussion</a></li>
-<li><a href="replays.html">Replays (the Theater)</a></li>
+<li><a href="replays.html">Replays</a></li>
 </ul>
 <h2>Going down, friends and the end of a run</h2><ul>
 <li><a href="downed-and-revive.html">Downed and Revive</a></li>
@@ -152,6 +185,7 @@
 <li><a href="saves.html">Your Save</a></li>
 <li><a href="modding.html">Modding</a></li>
 <li><a href="settings-and-accessibility.html">Settings and Accessibility</a></li>
+<li><a href="faq.html">Questions People Ask</a></li>
 </ul>
 <h2>Menus and help</h2><ul>
 <li><a href="main-menu.html">The Main Menu</a></li>

@@ -7,8 +7,15 @@
 
 /* Crumbs ------------------------------------------------------------------ */
 .wiki-crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; color: var(--muted); margin-bottom: 18px; }
-.wiki-crumbs a { color: var(--muted); padding: 6px 0; }
-.wiki-crumbs a:hover { color: var(--accent); }
+/* Every link in the trail is the muted colour with no underline, and the accent on hover or focus. Two class names and an
+   element: that beats `.wiki-article a` (one class and an element, written later) and the site's own link colour and
+   underline, which a bare `.wiki-crumbs a` did not. */
+.wiki-article .wiki-crumbs a, .wiki-index .wiki-crumbs a { color: var(--muted); text-decoration: none; padding: 6px 0; }
+.wiki-article .wiki-crumbs a:hover, .wiki-index .wiki-crumbs a:hover,
+.wiki-article .wiki-crumbs a:focus-visible, .wiki-index .wiki-crumbs a:focus-visible { color: var(--accent); }
+/* The last crumb is where you are: not a link, the normal text colour. */
+.wiki-crumbs .wiki-crumb-here { color: var(--text); padding: 6px 0; }
+.wiki-crumbs .wiki-crumb-section { padding: 6px 0; }
 
 /* Page + side nav ----------------------------------------------------------- */
 .wiki-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
@@ -52,6 +59,7 @@
 .wiki-article hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 
 .table-wrap { overflow-x: auto; margin: 0 0 1.3em; border: 1px solid var(--line); border-radius: 10px; }
+.wiki-article .table-wide { clear: right; } /* five columns or more: below an infobox, not squeezed beside it */
 .wiki-article table { border-collapse: collapse; width: 100%; font-size: 16px; }
 .wiki-article th, .wiki-article td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .wiki-article th { background: var(--panel); color: var(--text); white-space: nowrap; }
@@ -59,7 +67,7 @@
 .wiki-article tbody tr:nth-child(even) td { background: var(--panel); }
 
 /* Previous / next ------------------------------------------------------------ */
-.wiki-pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+.wiki-pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); clear: both; }
 .wiki-pager a { display: block; max-width: 48%; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-decoration: none; font-weight: 700; }
 .wiki-pager a:hover { border-color: var(--accent); }
 .wiki-pager .wiki-pager-next { margin-left: auto; text-align: right; }
@@ -75,3 +83,66 @@
 .wiki-group li a { display: block; padding: 6px 0; text-decoration: none; color: var(--text); border-bottom: 1px solid var(--line); }
 .wiki-group li:last-child a { border-bottom: 0; }
 .wiki-group li a:hover { color: var(--accent); }
+
+/* Item infobox ------------------------------------------------------------------ */
+/* A box floated right at the top of the article: a title bar with the item's name, its picture, then label and value rows.
+   Under 720px it stacks above the text. A box with several items has one tab for each: a radio button and its label, no script
+   (the radio buttons are reachable with the keyboard, arrow keys move between tabs). With this file off, the page shows the
+   radio buttons as a list of the items and then every panel in turn. The rules for tabs 1 to 24 are written out below, one for
+   each tab number, because a sibling selector cannot count by itself; the build refuses a box with more tabs than that. */
+.infobox { position: relative; float: right; width: 320px; max-width: 100%; margin: 0 0 20px 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 16px; }
+.ib-title { background: var(--accent); color: black; font-weight: 700; font-size: 20px; line-height: 1.25; text-align: center; padding: 9px 14px; }
+.ib-picture { display: block; width: 100%; height: 240px; object-fit: contain; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+.ib-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wiki-article .infobox .ib-stats { width: 100%; margin: 0; border-collapse: collapse; font-size: 15px; }
+.wiki-article .infobox .ib-stats th, .wiki-article .infobox .ib-stats td { padding: 7px 14px; border-bottom: 1px solid var(--line); vertical-align: top; background: none; white-space: normal; }
+.wiki-article .infobox .ib-stats th { width: 50%; text-align: left; font-weight: 400; color: var(--muted); }
+.wiki-article .infobox .ib-stats td { text-align: right; font-weight: 700; color: var(--text); }
+.wiki-article .infobox .ib-stats tbody tr:nth-child(even) td { background: none; }
+.wiki-article .infobox .ib-stats tr:last-child th, .wiki-article .infobox .ib-stats tr:last-child td { border-bottom: 0; }
+
+.ib-radio { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.ib-set { display: flex; flex-wrap: wrap; align-content: flex-start; margin: 0; padding: 0; border: 0; min-width: 0; }
+.ib-legend { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ib-tabbed label { flex: 1 1 auto; padding: 8px 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel-2); color: var(--muted); font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; cursor: pointer; }
+.ib-tabbed label:hover { color: var(--text); }
+/* The checked tab says so with a heavier bottom border and an underline as well as its colour, so it still shows when the
+   browser replaces every colour (Windows high contrast). */
+.ib-tabbed .ib-radio:checked + label { background: var(--accent); color: black; border-bottom: 3px solid black; text-decoration: underline; text-underline-offset: 4px; }
+.ib-tabbed .ib-radio:focus-visible + label { outline: 2px solid var(--text); outline-offset: -4px; }
+.ib-tabbed .ib-panel { display: none; flex: 0 0 100%; }
+.ib-tabbed .ib-radio:nth-of-type(1):checked ~ .ib-panel:nth-of-type(1) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(2):checked ~ .ib-panel:nth-of-type(2) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(3):checked ~ .ib-panel:nth-of-type(3) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(4):checked ~ .ib-panel:nth-of-type(4) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(5):checked ~ .ib-panel:nth-of-type(5) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(6):checked ~ .ib-panel:nth-of-type(6) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(7):checked ~ .ib-panel:nth-of-type(7) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(8):checked ~ .ib-panel:nth-of-type(8) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(9):checked ~ .ib-panel:nth-of-type(9) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(10):checked ~ .ib-panel:nth-of-type(10) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(11):checked ~ .ib-panel:nth-of-type(11) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(12):checked ~ .ib-panel:nth-of-type(12) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(13):checked ~ .ib-panel:nth-of-type(13) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(14):checked ~ .ib-panel:nth-of-type(14) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(15):checked ~ .ib-panel:nth-of-type(15) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(16):checked ~ .ib-panel:nth-of-type(16) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(17):checked ~ .ib-panel:nth-of-type(17) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(18):checked ~ .ib-panel:nth-of-type(18) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(19):checked ~ .ib-panel:nth-of-type(19) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(20):checked ~ .ib-panel:nth-of-type(20) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(21):checked ~ .ib-panel:nth-of-type(21) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(22):checked ~ .ib-panel:nth-of-type(22) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(23):checked ~ .ib-panel:nth-of-type(23) { display: block; }
+.ib-tabbed .ib-radio:nth-of-type(24):checked ~ .ib-panel:nth-of-type(24) { display: block; }
+
+@media (max-width: 720px) {
+  .infobox { float: none; width: auto; margin: 0 0 20px; }
+}
+
+/* On paper nothing can be clicked: every panel prints, one after the other, each under its own title bar (the item's name),
+   and the radio buttons, their labels and the group's legend are left out. */
+@media print {
+  .ib-tabbed .ib-radio, .ib-tabbed label, .ib-legend { display: none; }
+  .ib-tabbed .ib-panel { display: block !important; break-inside: avoid; }
+}
