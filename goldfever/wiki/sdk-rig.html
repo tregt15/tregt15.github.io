@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Making a model | Gold Fever Wiki | H4RT Games</title>
+  <meta name="description" content="This page is for modders who make a player model, an outfit, a zombie, a held item or a skin. It lists the bone names, clip names, slots and sizes the game...">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Making a model | Gold Fever Wiki | H4RT Games">
+  <meta property="og:description" content="This page is for modders who make a player model, an outfit, a zombie, a held item or a skin. It lists the bone names, clip names, slots and sizes the game...">
+  <meta property="og:image" content="https://h4rtgames.com/images/goldfever/capsule.jpg">
+  <meta property="og:image:alt" content="Gold Fever key art">
+  <meta property="og:site_name" content="H4RT Games">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://h4rtgames.com/goldfever/wiki/sdk-rig.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Making a model | Gold Fever Wiki | H4RT Games">
+  <meta name="twitter:description" content="This page is for modders who make a player model, an outfit, a zombie, a held item or a skin. It lists the bone names, clip names, slots and sizes the game...">
+  <meta name="twitter:image" content="https://h4rtgames.com/images/goldfever/capsule.jpg">
+  <meta name="twitter:site" content="@GamesH4rt">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://h4rtgames.com/goldfever/wiki/sdk-rig.html">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "H4RT Games", "item": "https://h4rtgames.com/"}, {"@type": "ListItem", "position": 2, "name": "Gold Fever", "item": "https://h4rtgames.com/goldfever"}, {"@type": "ListItem", "position": 3, "name": "Wiki", "item": "https://h4rtgames.com/goldfever/wiki/"}, {"@type": "ListItem", "position": 4, "name": "Modding", "item": "https://h4rtgames.com/goldfever/wiki/#group-modding"}, {"@type": "ListItem", "position": 5, "name": "Making a model", "item": "https://h4rtgames.com/goldfever/wiki/sdk-rig.html"}]}</script>
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <meta name="theme-color" content="black">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="wiki.css">
+  <script src="../../script.js" defer></script>
+</head>
+<body class="page-goldfever page-wiki">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../index.html"><img src="../../images/logo.png" alt="" width="96" height="96" decoding="async">H4RT Games</a>
+      <button class="menu-btn" aria-label="Menu" aria-expanded="false"><img src="../../images/hamburger.png" alt="" width="96" height="96" decoding="async"></button>
+      <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <div class="nav-item has-dropdown">
+          <a href="../../goldfever.html" aria-current="true">Gold Fever</a>
+          <button type="button" class="nav-toggle" aria-label="Gold Fever menu" aria-haspopup="true" aria-expanded="false" aria-controls="nav-goldfever-menu"></button>
+          <ul class="dropdown" id="nav-goldfever-menu">
+            <li><a href="https://store.steampowered.com/app/5598210/" target="_blank" rel="noopener">Wishlist on Steam<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="index.html" aria-current="true">Wiki</a></li>
+            <li><a href="../../goldfever/suggestions.html">Suggestions</a></li>
+          </ul>
+        </div>
+        <a href="../../aroundus.html">Around Us</a>
+      </nav>
+      <div class="socials">
+        <a href="https://store.steampowered.com/search/?developer=H4RT" target="_blank" rel="noopener" aria-label="Steam"><img src="../../images/steam.png" alt="" width="96" height="96" decoding="async"></a>
+        <a href="https://www.youtube.com/channel/UCqCwyFznRrqackNT0cgWoWw" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../images/youtube.png" alt="" width="96" height="96" decoding="async"></a>
+        <a href="https://www.tiktok.com/@h4rtgames" target="_blank" rel="noopener" aria-label="TikTok"><img src="../../images/tiktok.png" alt="" width="96" height="96" decoding="async"></a>
+        <a href="https://www.twitch.tv/itsh4rt" target="_blank" rel="noopener" aria-label="Twitch"><img src="../../images/twitch.png" alt="" width="96" height="96" decoding="async"></a>
+        <a href="https://www.instagram.com/h4rt_games/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../images/instagram.png" alt="" width="96" height="96" decoding="async"></a>
+        <a href="https://twitter.com/GamesH4rt" target="_blank" rel="noopener" aria-label="X (Twitter)"><img src="../../images/twitter.png" alt="" width="96" height="96" decoding="async"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wiki-main">
+    <div class="wrap wiki-layout">
+      <article class="wiki-article">
+        <nav class="wiki-crumbs" aria-label="Breadcrumb"><a href="../../goldfever.html">Gold Fever</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span class="wiki-crumb-section">Modding</span><span aria-hidden="true">/</span><span class="wiki-crumb-here" aria-current="page">Making a model</span></nav>
+        <a class="wiki-jump" href="#wiki-pages">All wiki pages</a>
+<h1 id="making-a-model">Making a model</h1>
+<p>This page is for modders who make a player model, an outfit, a zombie, a held item or a skin. It lists the bone names, clip names, slots and sizes the game looks for. The game writes this page from its own files, so it always matches the game.</p>
+<p>A pack can't bring the game's own models, and it can't point at them. Everything on this page is a name or a number, so you can build your own model to fit.</p>
+<p>A pack's model can be a glTF file (the glb or gltf ending) or a Godot text scene.</p>
+<h2 id="size-and-direction">Size and direction</h2>
+<div class="table-wrap"><table><thead><tr><th>What</th><th>Value</th></tr></thead><tbody><tr><td>Length</td><td>1 unit is 1 metre. Build at real size.</td></tr><tr><td>Up</td><td>+Y</td></tr><tr><td>Forward in the game</td><td>-Z</td></tr><tr><td>A player model, in its own file, faces</td><td>+Z. The game turns it around to face -Z.</td></tr><tr><td>A zombie, in its own file, faces</td><td>+Z. Its zombie file turns it around to face -Z. Your zombie file turns the body by visual_yaw_deg degrees. The game's zombie files use 180.</td></tr><tr><td>A held item, in its own file, faces</td><td>-Z. The front of the item, such as a gun's barrel, points -Z. The game does not turn it.</td></tr><tr><td>Player height</td><td>1.836 m, from the soles to the top of the head, standing in the T pose.</td></tr><tr><td>Player width and depth</td><td>2.048 m from hand to hand in the T pose, 0.387 m from front to back.</td></tr><tr><td>Eye height</td><td>1.664 m</td></tr><tr><td>Hip height</td><td>0.876 m</td></tr><tr><td>Lowest point</td><td>The soles, at -0.014 m.</td></tr></tbody></table></div>
+<h2 id="the-skeleton">The skeleton</h2>
+<p>Every player uses this one skeleton of 55 bones. It is a humanoid skeleton with Godot's humanoid bone names, plus a few extra bones the game keeps.</p>
+<p>A player model or an outfit is moved onto this skeleton when the game draws it. So:</p>
+<ul>
+<li>Skin your mesh to a skeleton with these bone names. Spell each one the same way, with the same capital letters.</li>
+<li>Your mesh may use fewer bones. It may not use a bone that is not in this list. If it does, the game does not draw your model and keeps the default one.</li>
+<li>Put each bone's rest pose where this table puts it, in the T pose. The clips move the bones from these places, so a bone somewhere else bends your mesh in the wrong spot.</li>
+<li>Your model's own clips are not used. The body plays the game's clips.</li>
+</ul>
+<p>Positions are in metres, in the model's own file, where the body faces +Z. So its left hand is on the +X side.</p>
+<div class="table-wrap"><table><thead><tr><th>Bone</th><th>Parent</th><th>Position (x, y, z)</th><th>Used for</th></tr></thead><tbody><tr><td>Hips</td><td>(none: a root)</td><td>(0, 0.876, 0)</td><td>clips, the game reads it</td></tr><tr><td>Spine</td><td>Hips</td><td>(0, 0.979, -0.016)</td><td>clips, the game reads it</td></tr><tr><td>Chest</td><td>Spine</td><td>(0, 1.16, -0.007)</td><td>clips, the game reads it</td></tr><tr><td>UpperChest</td><td>Chest</td><td>(0, 1.337, -0.033)</td><td>clips, the game reads it</td></tr><tr><td>Neck</td><td>UpperChest</td><td>(0, 1.449, -0.024)</td><td>clips</td></tr><tr><td>Head</td><td>Neck</td><td>(0, 1.569, -0.005)</td><td>clips, the game reads it</td></tr><tr><td>eyes</td><td>Head</td><td>(0, 1.664, 0.118)</td><td>the game reads it</td></tr><tr><td>eyebrows</td><td>Head</td><td>(0, 1.697, 0.118)</td><td>nothing; it may stay</td></tr><tr><td>LeftShoulder</td><td>UpperChest</td><td>(0.074, 1.392, 0.014)</td><td>clips</td></tr><tr><td>LeftUpperArm</td><td>LeftShoulder</td><td>(0.191, 1.39, -0.048)</td><td>clips, the game reads it</td></tr><tr><td>LeftLowerArm</td><td>LeftUpperArm</td><td>(0.529, 1.361, -0.053)</td><td>clips</td></tr><tr><td>LeftHand</td><td>LeftLowerArm</td><td>(0.8, 1.361, -0.034)</td><td>clips</td></tr><tr><td>LeftThumbMetacarpal</td><td>LeftHand</td><td>(0.835, 1.349, 0.011)</td><td>clips</td></tr><tr><td>LeftThumbProximal</td><td>LeftThumbMetacarpal</td><td>(0.888, 1.338, 0.044)</td><td>clips</td></tr><tr><td>LeftThumbDistal</td><td>LeftThumbProximal</td><td>(0.936, 1.312, 0.06)</td><td>clips</td></tr><tr><td>indexFinger_01_l</td><td>LeftHand</td><td>(0.904, 1.365, -0.007)</td><td>nothing; it may stay</td></tr><tr><td>LeftIndexProximal</td><td>indexFinger_01_l</td><td>(0.944, 1.365, -0.002)</td><td>clips</td></tr><tr><td>LeftIndexIntermediate</td><td>LeftIndexProximal</td><td>(0.981, 1.357, 0.002)</td><td>clips</td></tr><tr><td>LeftIndexDistal</td><td>LeftIndexIntermediate</td><td>(1.017, 1.345, 0.004)</td><td>clips</td></tr><tr><td>finger_01_l</td><td>LeftHand</td><td>(0.899, 1.36, -0.067)</td><td>nothing; it may stay</td></tr><tr><td>LeftMiddleProximal</td><td>finger_01_l</td><td>(0.942, 1.355, -0.071)</td><td>clips</td></tr><tr><td>LeftMiddleIntermediate</td><td>LeftMiddleProximal</td><td>(0.976, 1.35, -0.072)</td><td>clips</td></tr><tr><td>LeftMiddleDistal</td><td>LeftMiddleIntermediate</td><td>(1.004, 1.339, -0.078)</td><td>clips</td></tr><tr><td>RightShoulder</td><td>UpperChest</td><td>(-0.074, 1.392, 0.014)</td><td>clips, the tool arm</td></tr><tr><td>RightUpperArm</td><td>RightShoulder</td><td>(-0.191, 1.39, -0.048)</td><td>clips, the game reads it, the tool arm</td></tr><tr><td>RightLowerArm</td><td>RightUpperArm</td><td>(-0.529, 1.361, -0.053)</td><td>clips, the tool arm</td></tr><tr><td>RightHand</td><td>RightLowerArm</td><td>(-0.8, 1.361, -0.034)</td><td>clips, the game reads it, the tool arm</td></tr><tr><td>RightThumbMetacarpal</td><td>RightHand</td><td>(-0.835, 1.349, 0.011)</td><td>clips, the tool arm</td></tr><tr><td>RightThumbProximal</td><td>RightThumbMetacarpal</td><td>(-0.888, 1.338, 0.044)</td><td>clips, the tool arm</td></tr><tr><td>RightThumbDistal</td><td>RightThumbProximal</td><td>(-0.936, 1.312, 0.06)</td><td>clips, the tool arm</td></tr><tr><td>indexFinger_01_r</td><td>RightHand</td><td>(-0.904, 1.365, -0.007)</td><td>the tool arm</td></tr><tr><td>RightIndexProximal</td><td>indexFinger_01_r</td><td>(-0.944, 1.365, -0.002)</td><td>clips, the tool arm</td></tr><tr><td>RightIndexIntermediate</td><td>RightIndexProximal</td><td>(-0.981, 1.357, 0.002)</td><td>clips, the tool arm</td></tr><tr><td>RightIndexDistal</td><td>RightIndexIntermediate</td><td>(-1.017, 1.345, 0.004)</td><td>clips, the tool arm</td></tr><tr><td>finger_01_r</td><td>RightHand</td><td>(-0.899, 1.36, -0.067)</td><td>the tool arm</td></tr><tr><td>RightMiddleProximal</td><td>finger_01_r</td><td>(-0.942, 1.355, -0.071)</td><td>clips, the tool arm</td></tr><tr><td>RightMiddleIntermediate</td><td>RightMiddleProximal</td><td>(-0.976, 1.35, -0.072)</td><td>clips, the tool arm</td></tr><tr><td>RightMiddleDistal</td><td>RightMiddleIntermediate</td><td>(-1.004, 1.339, -0.078)</td><td>clips, the tool arm</td></tr><tr><td>RightUpperLeg</td><td>Hips</td><td>(-0.099, 0.832, -0.02)</td><td>clips, the game reads it</td></tr><tr><td>RightLowerLeg</td><td>RightUpperLeg</td><td>(-0.112, 0.432, -0.02)</td><td>clips</td></tr><tr><td>RightFoot</td><td>RightLowerLeg</td><td>(-0.114, 0.056, -0.037)</td><td>clips, the game reads it</td></tr><tr><td>RightToes</td><td>RightFoot</td><td>(-0.114, -0.003, 0.06)</td><td>clips</td></tr><tr><td>toes_r</td><td>RightToes</td><td>(-0.114, -0.003, 0.132)</td><td>nothing; it may stay</td></tr><tr><td>LeftUpperLeg</td><td>Hips</td><td>(0.099, 0.832, -0.02)</td><td>clips, the game reads it</td></tr><tr><td>LeftLowerLeg</td><td>LeftUpperLeg</td><td>(0.112, 0.432, -0.02)</td><td>clips</td></tr><tr><td>LeftFoot</td><td>LeftLowerLeg</td><td>(0.114, 0.056, -0.037)</td><td>clips, the game reads it</td></tr><tr><td>LeftToes</td><td>LeftFoot</td><td>(0.114, -0.003, 0.06)</td><td>clips</td></tr><tr><td>toes_l</td><td>LeftToes</td><td>(0.114, -0.003, 0.132)</td><td>nothing; it may stay</td></tr><tr><td>ik_foot_root</td><td>(none: a root)</td><td>(0, 0, 0)</td><td>nothing; it may stay</td></tr><tr><td>ik_foot_l</td><td>ik_foot_root</td><td>(0.114, 0.056, -0.037)</td><td>nothing; it may stay</td></tr><tr><td>ik_foot_r</td><td>ik_foot_root</td><td>(-0.114, 0.056, -0.037)</td><td>nothing; it may stay</td></tr><tr><td>ik_hand_root</td><td>(none: a root)</td><td>(0, 0, 0)</td><td>nothing; it may stay</td></tr><tr><td>ik_hand_gun</td><td>ik_hand_root</td><td>(-0.8, 1.361, -0.034)</td><td>nothing; it may stay</td></tr><tr><td>ik_hand_l</td><td>ik_hand_gun</td><td>(0.8, 1.361, -0.034)</td><td>nothing; it may stay</td></tr><tr><td>ik_hand_r</td><td>ik_hand_gun</td><td>(-0.8, 1.361, -0.034)</td><td>nothing; it may stay</td></tr></tbody></table></div>
+<h3 id="bones-the-game-reads">Bones the game reads</h3>
+<div class="table-wrap"><table><thead><tr><th>Bone</th><th>What the game does with it</th></tr></thead><tbody><tr><td>eyes</td><td>The eyes. The first-person camera sits here.</td></tr><tr><td>Head</td><td>The head. Your own copy of the body hides this bone and every bone under it, so your camera never sees inside your head. Friends see the whole body.</td></tr><tr><td>LeftUpperArm</td><td>The left upper arm. The game lowers it from the T pose.</td></tr><tr><td>RightUpperArm</td><td>The right upper arm, the tool arm. The game moves this arm itself to hold tools and guns.</td></tr><tr><td>Spine, Chest and UpperChest</td><td>The spine. The game bends these bones for a pickaxe swing.</td></tr><tr><td>RightHand</td><td>The right hand. Held items hang from it.</td></tr><tr><td>LeftUpperLeg and RightUpperLeg</td><td>The upper legs, left then right. The game swings them when a downed player crawls.</td></tr><tr><td>Hips</td><td>The sack of pay dirt hangs from this bone.</td></tr><tr><td>Spine and Chest</td><td>A zombie type that hunches bends forward at these bones.</td></tr><tr><td>LeftFoot</td><td>The left foot. The game plays a footstep when it touches the ground in a moving clip.</td></tr><tr><td>RightFoot</td><td>The right foot. The same as the left foot.</td></tr></tbody></table></div>
+<p><strong>The tool arm.</strong> The game moves these bones itself: RightShoulder, RightUpperArm, RightLowerArm, RightHand, RightThumbMetacarpal, RightThumbProximal, RightThumbDistal, indexFinger_01_r, RightIndexProximal, RightIndexIntermediate, RightIndexDistal, finger_01_r, RightMiddleProximal, RightMiddleIntermediate and RightMiddleDistal. The clips' tracks on them are not used, except in the downed clip.</p>
+<h2 id="player-clips">Player clips</h2>
+<p>A player model plays the game's own clips, so you don't need to make any. You need these names only if your pack replaces the character tuning file and names its own clip library. A library missing a needed clip plays none of them, and the body holds a still pose.</p>
+<div class="table-wrap"><table><thead><tr><th>Clip</th><th>Needed</th><th>What it shows</th><th>Loops</th></tr></thead><tbody><tr><td>idle</td><td>yes</td><td>Standing still.</td><td>yes</td></tr><tr><td>crouch_idle</td><td>yes</td><td>Crouching still. Also panning, and lying downed when there is no downed clip.</td><td>yes</td></tr><tr><td>walk_f</td><td>yes</td><td>Walking forward.</td><td>yes</td></tr><tr><td>walk_b</td><td>yes</td><td>Walking backward.</td><td>yes</td></tr><tr><td>walk_l</td><td>yes</td><td>Walking to the left.</td><td>yes</td></tr><tr><td>walk_r</td><td>yes</td><td>Walking to the right.</td><td>yes</td></tr><tr><td>run_f</td><td>yes</td><td>Running forward.</td><td>yes</td></tr><tr><td>run_b</td><td>yes</td><td>Running backward.</td><td>yes</td></tr><tr><td>run_l</td><td>yes</td><td>Running to the left.</td><td>yes</td></tr><tr><td>run_r</td><td>yes</td><td>Running to the right.</td><td>yes</td></tr><tr><td>sprint_f</td><td>yes</td><td>Sprinting forward.</td><td>yes</td></tr><tr><td>crouch_f</td><td>yes</td><td>Crouch walking forward.</td><td>yes</td></tr><tr><td>crouch_b</td><td>yes</td><td>Crouch walking backward.</td><td>yes</td></tr><tr><td>crouch_l</td><td>yes</td><td>Crouch walking to the left.</td><td>yes</td></tr><tr><td>crouch_r</td><td>yes</td><td>Crouch walking to the right.</td><td>yes</td></tr><tr><td>fall</td><td>yes</td><td>In the air.</td><td>yes</td></tr><tr><td>downed</td><td>no</td><td>Down and hurt, on hands and knees.</td><td>yes</td></tr></tbody></table></div>
+<p>The game plays footsteps when a foot touches the ground in these clips: walk_f, walk_b, walk_l, walk_r, run_f, run_b, run_l, run_r, sprint_f, crouch_f, crouch_b, crouch_l and crouch_r.</p>
+<p>Each moving clip plays at the speed its feet cover. The game's clips cover these speeds. If your clips cover other speeds, write yours in the same tuning file.</p>
+<div class="table-wrap"><table><thead><tr><th>Clips</th><th>Speed at normal play</th></tr></thead><tbody><tr><td>walk</td><td>1.452 m/s</td></tr><tr><td>run</td><td>2.585 m/s</td></tr><tr><td>sprint</td><td>7.243 m/s</td></tr><tr><td>crouch walk</td><td>1.452 m/s</td></tr></tbody></table></div>
+<h2 id="zombie-clips">Zombie clips</h2>
+<p>A zombie file names its own body and its own clip library. The library is a text resource in your pack, or a model of your pack (a glb or gltf file) with the clips inside it. Leave it empty and the zombie holds a still pose and bobs as it walks.</p>
+<p>Or leave the library empty and set clips_from_id to the id of one of the game's zombies (base:digger, base:drowned, base:foreman, base:gilded, base:puker or base:runner). Your zombie then moves with the game's own clips, so its skeleton needs the bone names those clips move. In a game without those clips it holds a still pose.</p>
+<p>The game's zombies use the player skeleton above. Yours may use any skeleton, as long as your clips move its bones by name. Use the player bone names if you want the bones the game reads (above) to work.</p>
+<p>In a clip, a track names a bone after the colon. The game points every track at your zombie's own skeleton, so the part before the colon can be anything.</p>
+<div class="table-wrap"><table><thead><tr><th>Clip</th><th>Needed</th><th>What it shows</th><th>Loops</th></tr></thead><tbody><tr><td>walk_01</td><td>yes</td><td>The hunting walk.</td><td>yes</td></tr><tr><td>walk_02_slow</td><td>yes</td><td>A slow walk, for walking away at dawn.</td><td>yes</td></tr><tr><td>attack_walking</td><td>yes</td><td>The swipe at a player.</td><td>yes</td></tr><tr><td>being_shot</td><td>yes</td><td>Hit by a shot. It also plays once, to its end, when the zombie dies.</td><td>no</td></tr><tr><td>idle_slow</td><td>yes</td><td>Standing and waiting.</td><td>yes</td></tr><tr><td>idle_restless</td><td>yes</td><td>Standing and waiting, a second way. Each zombie picks one of the two.</td><td>yes</td></tr><tr><td>wake_up</td><td>yes</td><td>Rising out of the ground or the river.</td><td>no</td></tr><tr><td>crawl</td><td>no</td><td>Crawling through a low gap.</td><td>yes</td></tr><tr><td>crawl_idle</td><td>no</td><td>Stopped while crawling.</td><td>yes</td></tr><tr><td>run</td><td>no</td><td>The hunting run, for a zombie type that runs.</td><td>yes</td></tr></tbody></table></div>
+<p>A library missing a needed clip plays none of them. Without run, a zombie that runs walks instead. Without both crawl clips, a crawling zombie walks and waits instead.</p>
+<p>What a zombie is doing picks the clip. All of the game's zombie behaviours (plated, puker, river_riser, runner, shambler and tank) use the same clips. The being_shot clip also plays once over any other clip when the zombie is shot.</p>
+<div class="table-wrap"><table><thead><tr><th>What the zombie is doing</th><th>Standing</th><th>Moving</th><th>For a zombie that runs: standing, moving</th></tr></thead><tbody><tr><td>Rising when it spawns</td><td>wake_up</td><td>wake_up</td><td>the same</td></tr><tr><td>Waiting, with no one to chase</td><td>idle_slow and idle_restless</td><td>idle_slow and idle_restless</td><td>the same</td></tr><tr><td>Hunting a player</td><td>walk_01</td><td>walk_01</td><td>run, run</td></tr><tr><td>Attacking a player</td><td>attack_walking</td><td>walk_01</td><td>attack_walking, run</td></tr><tr><td>Throwing up at a player</td><td>attack_walking</td><td>attack_walking</td><td>the same</td></tr><tr><td>Walking away at dawn</td><td>walk_02_slow</td><td>walk_02_slow</td><td>the same</td></tr><tr><td>Walking back to the mine</td><td>walk_02_slow</td><td>walk_02_slow</td><td>the same</td></tr><tr><td>Stuck where it stands</td><td>idle_slow and idle_restless</td><td>idle_slow and idle_restless</td><td>the same</td></tr><tr><td>Caught in a trap</td><td>idle_slow and idle_restless</td><td>idle_slow and idle_restless</td><td>the same</td></tr><tr><td>Crawling through a low gap</td><td>crawl_idle</td><td>crawl</td><td>the same</td></tr><tr><td>Dying</td><td>being_shot</td><td>being_shot</td><td>the same</td></tr></tbody></table></div>
+<p>A zombie runs when its file sets anim_chase_runs to true. In the game, that is base:runner.</p>
+<h2 id="cosmetics">Cosmetics</h2>
+<p>A cosmetic names its kind in slot_kind. Each kind dresses one thing.</p>
+<div class="table-wrap table-wide"><table><thead><tr><th>Kind</th><th>Name in the game</th><th>What it dresses</th><th>Pick a target from</th><th>Worn</th></tr></thead><tbody><tr><td>kill_dust</td><td>Kill dust</td><td>The dust a zombie you killed turns into. Only its color. No mesh.</td><td>no target</td><td>one at a time</td></tr><tr><td>outfit</td><td>Outfit</td><td>The whole body. The outfit's meshes go on the game's skeleton, so they must use the bone names under The skeleton.</td><td>the characters folder</td><td>one at a time</td></tr><tr><td>pan_skin</td><td>Pan skin</td><td>The item in the hand. A skin can paint one part of the item: name the part by its node name in the item's scene. Leave the part empty to paint the whole item. A skin can also swap one part's mesh, or bring a whole new scene for the item.</td><td>the pans folder</td><td>one at a time</td></tr><tr><td>revive_animation</td><td>Revive</td><td>The right arm while you revive a friend. It is not a skeleton clip. It is three number curves, in degrees: the shoulder, the elbow and the sweep across the body.</td><td>no target</td><td>one at a time</td></tr><tr><td>weapon_skin</td><td>Weapon skin</td><td>The item in the hand. A skin can paint one part of the item: name the part by its node name in the item's scene. Leave the part empty to paint the whole item. A skin can also swap one part's mesh, or bring a whole new scene for the item.</td><td>the weapons folder</td><td>one for each target</td></tr></tbody></table></div>
+<p><strong>A skin must be the item's size.</strong> On every side, the skinned item must be between 0.5 and 1.5 times the item's own size, or 0.1 m bigger on a thin side. Its middle must be within 0.15 m of the item's middle.</p>
+<p><strong>An outfit must be a body's size.</strong> On every side, it must be between 0.8 and 1.25 times the default body's size, or 0.2 m bigger on a thin side. Its middle must be within 0.15 m of the default body's middle.</p>
+<p>A cosmetic only draws. It can't bring code, lights, sound or a see-through material.</p>
+<h2 id="held-items">Held items</h2>
+<p>A held item hangs from the RightHand bone. Its hold point sits (0, 0, -0.08) metres from that bone, in the body's own directions, where +X is right, +Y is up and -Z is ahead. Your friends see the same item in the same hand.</p>
+<p>Build a held item at real size, with its front pointing -Z. Put its origin where the hand holds it, unless its shelf has a hand point in the table below. A placed item, such as a trap, that is longer than 0.6 m on any side is shrunk to that size while it is in the hand.</p>
+<p>Every item sits on a shelf. The shelf says how the hand holds it. An item with no model of its own shows the shelf's model, or a plain stand-in.</p>
+<div class="table-wrap"><table><thead><tr><th>Shelf</th><th>Items from these folders</th><th>The game has a model for it</th><th>Hand point, from the item's origin</th></tr></thead><tbody><tr><td>camp</td><td>placeables</td><td>no</td><td>(0, 0, 0)</td></tr><tr><td>digging</td><td>pickaxes, placeables, shovels and traps</td><td>yes</td><td>(0, 0, 0)</td></tr><tr><td>light</td><td>placeables</td><td>yes</td><td>(0, 0, 0)</td></tr><tr><td>pans</td><td>pans</td><td>yes</td><td>(0.19, 0.048, 0.083)</td></tr><tr><td>tonics</td><td>tonics</td><td>no</td><td>(0, 0, 0)</td></tr><tr><td>traps</td><td>traps</td><td>no</td><td>(0, 0, 0)</td></tr><tr><td>weapons</td><td>weapons</td><td>yes</td><td>(0, 0, 0)</td></tr></tbody></table></div>
+<p><strong>Hold markers.</strong> Put a Marker3D node with one of these names in your item's scene to show the game where the hands go. Only guns and shovels read hold markers today. Every marker is optional.</p>
+<div class="table-wrap"><table><thead><tr><th>Marker</th><th>Read on</th><th>What it marks</th></tr></thead><tbody><tr><td>Butt</td><td>guns</td><td>The end that goes against the shoulder. A gun with this is held like a rifle. A gun without it is held like a pistol.</td></tr><tr><td>GripLeft</td><td>guns</td><td>Where the left hand holds a long gun, under the barrel. Or the second gun of a pair.</td></tr><tr><td>GripRight</td><td>guns</td><td>Where the right hand holds a gun. Its -Z points the way the fingers point. Its -X points the way the palm faces. A gun with no hold markers is held by its origin, in the right hand only.</td></tr><tr><td>Load</td><td>guns</td><td>Where the left hand works during a reload.</td></tr><tr><td>Muzzle</td><td>guns</td><td>Where the shot comes out. Without it, the flash shows at the front of the gun.</td></tr><tr><td>Spoil</td><td>shovels</td><td>Where the dirt sits on a shovel's blade.</td></tr><tr><td>Tip</td><td>shovels</td><td>The front edge of a shovel's blade.</td></tr></tbody></table></div>
+        <nav class="wiki-pager" aria-label="Previous and next page"><a class="wiki-pager-prev" rel="prev" href="sdk.html"><small>Before</small>&larr; Modding SDK</a><a class="wiki-pager-next" rel="next" href="sdk-fields.html"><small>Next</small>Field reference &rarr;</a></nav>
+      </article>
+      <aside class="wiki-side" id="wiki-pages">
+<a class="wiki-back" href="../../goldfever.html">&larr; Back to Gold Fever</a>
+<nav aria-label="Wiki pages">
+<h2>Wiki</h2><ul><li><a href="index.html">All wiki pages</a></li></ul>
+<h2>Getting started</h2><ul>
+<li><a href="getting-started.html">Getting Started</a></li>
+<li><a href="controls.html">Controls</a></li>
+</ul>
+<h2>The map</h2><ul>
+<li><a href="the-map.html">The Map</a></li>
+<li><a href="map-features.html">Map Features</a></li>
+<li><a href="seeds.html">Seeds</a></li>
+</ul>
+<h2>Gold</h2><ul>
+<li><a href="gold/panning.html">Panning</a></li>
+<li><a href="gold/mining.html">Mining</a></li>
+<li><a href="gold/gravel-bars.html">Gravel Bars and the Gold Sifter</a></li>
+<li><a href="gold/pocket-and-bank.html">Pocket Gold and Banked Gold</a></li>
+<li><a href="gold/gilding.html">The Gilding Station</a></li>
+<li><a href="gold/dynamite.html">Dynamite</a></li>
+</ul>
+<h2>Night and the dead</h2><ul>
+<li><a href="night.html">Night</a></li>
+<li><a href="zombies.html">Zombies</a></li>
+<li><a href="power-ups.html">Power-Ups</a></li>
+</ul>
+<h2>The store, weapons and traps</h2><ul>
+<li><a href="the-store.html">The General Store</a></li>
+<li><a href="weapons.html">Weapons</a></li>
+<li><a href="fighting/the-pan.html">The Pan</a></li>
+<li><a href="fighting/the-revolver.html">Colt Revolver</a></li>
+<li><a href="fighting/the-coach-gun.html">Coach Gun</a></li>
+<li><a href="fighting/the-lever-rifle.html">Lever-Action Rifle</a></li>
+<li><a href="fighting/the-bowie-knife.html">Bowie Knife</a></li>
+<li><a href="fighting/the-gatling.html">Gatling Gun</a></li>
+<li><a href="fighting/the-blunderbuss.html">Blunderbuss</a></li>
+<li><a href="fighting/the-sharps.html">Sharps Rifle</a></li>
+<li><a href="fighting/the-dynamite-launcher.html">Dynamite Launcher</a></li>
+<li><a href="fighting/the-twin-revolvers.html">Twin Revolvers</a></li>
+<li><a href="traps.html">Traps</a></li>
+<li><a href="tonics.html">Tonics</a></li>
+<li><a href="buried-chests.html">Buried Chests</a></li>
+</ul>
+<h2>Characters and replays</h2><ul>
+<li><a href="characters.html">Characters</a></li>
+<li><a href="blast-flings.html">Blast flings and concussion</a></li>
+<li><a href="replays.html">Replays</a></li>
+</ul>
+<h2>Going down, friends and the end of a run</h2><ul>
+<li><a href="downed-and-revive.html">Downed and Revive</a></li>
+<li><a href="dying.html">Dying</a></li>
+<li><a href="the-end-screen.html">Payday</a></li>
+<li><a href="difficulty.html">Normal and Hardcore</a></li>
+<li><a href="playing-with-friends.html">Playing With Friends</a></li>
+<li><a href="split-screen.html">Split-Screen</a></li>
+<li><a href="guests.html">Guests</a></li>
+<li><a href="voice-chat.html">Voice Chat</a></li>
+<li><a href="pings.html">Pings</a></li>
+<li><a href="text-chat.html">Text Chat</a></li>
+<li><a href="rejoining.html">Rejoining</a></li>
+</ul>
+<h2>Invites and leaderboards</h2><ul>
+<li><a href="invites.html">Invites</a></li>
+<li><a href="leaderboards.html">Leaderboards</a></li>
+</ul>
+<h2>Cosmetics, saves and settings</h2><ul>
+<li><a href="vault-and-cosmetics.html">The Vault and Cosmetics</a></li>
+<li><a href="saves.html">Your Save</a></li>
+<li><a href="modding.html">Modding</a></li>
+<li><a href="settings-and-accessibility.html">Settings and Accessibility</a></li>
+<li><a href="faq.html">Questions People Ask</a></li>
+</ul>
+<h2>Menus and help</h2><ul>
+<li><a href="main-menu.html">The Main Menu</a></li>
+<li><a href="first-run-hints.html">First-Run Hints</a></li>
+<li><a href="prospectors-handbook.html">The Prospector's Handbook</a></li>
+<li><a href="loading-screen.html">The Loading Screen</a></li>
+</ul>
+<h2>Modding</h2><ul>
+<li><a href="sdk.html">Modding SDK</a></li>
+<li><a href="sdk-rig.html" aria-current="page">Making a model</a></li>
+</ul>
+<h2>Field reference</h2><ul>
+<li><a href="sdk-fields.html">Field reference</a></li>
+<li><a href="sdk-fields/biomes.html">Settings for biomes</a></li>
+<li><a href="sdk-fields/camp-buildings.html">Settings for camp buildings</a></li>
+<li><a href="sdk-fields/cases.html">Settings for cases</a></li>
+<li><a href="sdk-fields/characters.html">Settings for characters</a></li>
+<li><a href="sdk-fields/cosmetics.html">Settings for cosmetics</a></li>
+<li><a href="sdk-fields/difficulty.html">Settings for difficulty</a></li>
+<li><a href="sdk-fields/features.html">Settings for features</a></li>
+<li><a href="sdk-fields/foliage.html">Settings for foliage</a></li>
+<li><a href="sdk-fields/looks.html">Settings for looks</a></li>
+<li><a href="sdk-fields/pans.html">Settings for pans</a></li>
+<li><a href="sdk-fields/pickaxes.html">Settings for pickaxes</a></li>
+<li><a href="sdk-fields/placeables.html">Settings for placeables</a></li>
+<li><a href="sdk-fields/powerups.html">Settings for powerups</a></li>
+<li><a href="sdk-fields/run-modifiers.html">Settings for run modifiers</a></li>
+<li><a href="sdk-fields/shovels.html">Settings for shovels</a></li>
+<li><a href="sdk-fields/stages.html">Settings for stages</a></li>
+<li><a href="sdk-fields/tonics.html">Settings for tonics</a></li>
+<li><a href="sdk-fields/traps.html">Settings for traps</a></li>
+<li><a href="sdk-fields/tuning.html">Settings for tuning</a></li>
+<li><a href="sdk-fields/weapons.html">Settings for weapons</a></li>
+<li><a href="sdk-fields/zombies.html">Settings for zombies</a></li>
+</ul>
+</nav>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>Business and partnership inquiries: <a href="mailto:H4RTGames@gmail.com">H4RTGames@gmail.com</a></p>
+        <p>&copy; <span id="year">2026</span> H4RT Games. All rights reserved.</p>
+      </div>
+      <div class="socials">
+        <a href="https://store.steampowered.com/search/?developer=H4RT" target="_blank" rel="noopener" aria-label="Steam"><img src="../../images/steam.png" alt="" width="96" height="96" decoding="async"></a>
+        <a href="https://www.youtube.com/channel/UCqCwyFznRrqackNT0cgWoWw" target="_blank" rel="noopener" aria-label="YouTube"><img src="../../images/youtube.png" alt="" width="96" height="96" decoding="async"></a>
+        <a href="https://www.tiktok.com/@h4rtgames" target="_blank" rel="noopener" aria-label="TikTok"><img src="../../images/tiktok.png" alt="" width="96" height="96" decoding="async"></a>
+        <a href="https://www.twitch.tv/itsh4rt" target="_blank" rel="noopener" aria-label="Twitch"><img src="../../images/twitch.png" alt="" width="96" height="96" decoding="async"></a>
+        <a href="https://www.instagram.com/h4rt_games/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../../images/instagram.png" alt="" width="96" height="96" decoding="async"></a>
+        <a href="https://twitter.com/GamesH4rt" target="_blank" rel="noopener" aria-label="X (Twitter)"><img src="../../images/twitter.png" alt="" width="96" height="96" decoding="async"></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
