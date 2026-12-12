@@ -84,6 +84,13 @@
 .wiki-group li:last-child a { border-bottom: 0; }
 .wiki-group li a:hover { color: var(--accent); }
 
+/* Screenshots ------------------------------------------------------------------- */
+/* A marker whose picture was taken is printed as a figure where the marker was: the picture at the article's width (below an
+   infobox, never squeezed beside it), its caption under it. The picture keeps its 16:9 shape at any width. */
+.wiki-article .wiki-shot { clear: right; margin: 0 0 1.3em; }
+.wiki-article .wiki-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
+.wiki-article .wiki-shot figcaption { color: var(--muted); font-size: 15px; line-height: 1.4; margin-top: .45em; }
+
 /* Item infobox ------------------------------------------------------------------ */
 /* A box floated right at the top of the article: a title bar with the item's name, its picture, then label and value rows.
    Under 720px it stacks above the text. A box with several items has one tab for each: a radio button and its label, no script
